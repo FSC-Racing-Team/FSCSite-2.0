@@ -126,12 +126,15 @@ export default function ContactGate({ variant = "page" }: ContactGateProps) {
 
   return (
     <>
-      <section className={`cgPage ${variant === "home" ? "cgPage--home" : "cgPage--inner"}`} aria-label="Contact gate" id="contatti">
+      <section
+        className={`cgPage ${variant === "home" ? "cgPage--home" : "cgPage--inner"}`}
+        aria-label="Contact gate"
+        id={variant === "home" ? "corri-con-noi" : "contatti"}
+      >
       <span id="contacts" aria-hidden="true" />
       <div className="cgVolcanoBg" aria-hidden="true" />
       <header className="cgHeader">
         <h1 className="cgH1">
-          <br></br>
           SEI PRONTO A CORRERE CON NOI?
         </h1>
       </header>
@@ -240,7 +243,6 @@ export default function ContactGate({ variant = "page" }: ContactGateProps) {
                     <option>Informatica</option>
                     <option>Marketing</option>
                     <option>Management</option>
-                    <option>Altro</option>
                   </select>
                 </div>
 
@@ -270,7 +272,7 @@ export default function ContactGate({ variant = "page" }: ContactGateProps) {
       </div>
     </section>
 
-    <section className="contactSection" aria-label="Sezione contatti">
+    <section className="contactSection" aria-label="Sezione contatti" id={variant === "home" ? "contatti" : undefined}>
       <div className="contactSection__inner">
         <div className="contactSection__header">
           <h2 className="contactSection__title">I NOSTRI CONTATTI</h2>

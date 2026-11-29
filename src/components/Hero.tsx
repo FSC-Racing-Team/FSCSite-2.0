@@ -80,7 +80,7 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
             <nav className="simple-menu" aria-label="Menu">
               <div className="menu-item">
                 <a href="#heroPage" onClick={(e) => { e.preventDefault(); goTo("heroPage"); }}>
-                  Home
+                  homepage
                 </a>
               </div>
 
@@ -91,26 +91,32 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
               </div>
 
               <div className="menu-item">
+                <a href="#corri-con-noi" onClick={(e) => { e.preventDefault(); goTo("corri-con-noi"); }}>
+                  corri con noi
+                </a>
+              </div>
+
+              <div className="menu-item">
                 <a href="#contatti" onClick={(e) => { e.preventDefault(); goTo("contatti"); }}>
                   i nostri contatti
                 </a>
               </div>
 
               <div className="menu-item">
-                <a href="#garage" onClick={(e) => { e.preventDefault(); setMenuOpen(false); window.location.hash = "garage"; }}>
-                  Garage
+                <a href="#sponsor" onClick={(e) => { e.preventDefault(); handleNavigate("sponsor"); }}>
+                  i nostri partners
                 </a>
               </div>
 
               <div className="menu-item">
                 <a href="#faq" onClick={(e) => { e.preventDefault(); handleNavigate("faq"); }}>
-                  FAQ
+                  faq
                 </a>
               </div>
 
               <div className="menu-item">
-                <a href="#sponsor" onClick={(e) => { e.preventDefault(); handleNavigate("sponsor"); }}>
-                  I nostri partners
+                <a href="#garage" onClick={(e) => { e.preventDefault(); handleNavigate("garage"); }}>
+                  garage
                 </a>
               </div>
 
@@ -119,7 +125,6 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
                   Area Riservata
                 </a>
               </div>
-              
             </nav>
           ) : null}
         </div>

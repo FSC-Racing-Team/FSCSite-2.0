@@ -5,22 +5,25 @@ interface PartnersPageProps {
   onNavigate: (page: string) => void;
 }
 
-const partnerLevels = ["MAIN", "PLATINUM", "GOLD", "SILVER"];
+const partnerLevels = ["GOLD"];
 
-const platinumPartners = [
-  ["/images/logo-siemens.png", "Siemens", "Per il gruppo ruota"],
-  ["/images/oni_welding_logo.png", "ONI Welding", "Per i software di simulazione della vettura"],
-  ["/images/Palmeri-pneumatici-Logo.avif", "Palmeri Pneumatici", "Per la costruzione del telaio"],
-];
+type PartnerLogo = {
+  src: string;
+  alt: string;
+  href?: string;
+};
 
-const partnerLogosByLevel = {
-  // Da aggiungere qui le immagini dei partner Main.
-  MAIN: [],
-  PLATINUM: platinumPartners,
-  // Da aggiungere qui le immagini dei partner Gold.
-  GOLD: [],
-  // Da aggiungere qui le immagini dei partner Silver.
-  SILVER: [],
+const partnerLogosByLevel: Record<string, PartnerLogo[]> = {
+  GOLD: [
+    { src: "/images/ONI WELDING.png", alt: "ONI Welding" },
+    { src: "/images/PALMERI.png", alt: "Palmeri" },
+    { src: "/images/SIEMENS.png", alt: "Siemens" },
+    {
+      src: "/images/vi-grade_red (2).png",
+      alt: "VI-grade",
+      href: "https://www.vi-grade.com/",
+    },
+  ],
 };
 
 export default function PartnersPage({ onNavigate }: PartnersPageProps) {
@@ -38,10 +41,15 @@ export default function PartnersPage({ onNavigate }: PartnersPageProps) {
             <section className="partnerLevel" key={level}>
               <h2>{level}</h2>
               <div className="partnerLogos" aria-label={`Partner ${level}`}>
-                {partnerLogosByLevel[level as keyof typeof partnerLogosByLevel].map(([src, alt, description]) => (
+                {partnerLogosByLevel[level].map(({ src, alt, href }) => (
                   <div className="partnerLogoSlot" key={src}>
-                    <img src={src} alt={alt} />
-                    {description && <p>{description}</p>}
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        <img src={src} alt={alt} />
+                      </a>
+                    ) : (
+                      <img src={src} alt={alt} />
+                    )}
                   </div>
                 ))}
               </div>
