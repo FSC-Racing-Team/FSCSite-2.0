@@ -15,7 +15,6 @@
     {
       "unit": "professori",
       "dept": "management",
-      "bio": "Professore associato di Disegno e metodi dell'ingegneria industriale",
       "name": "Prof. Gaetano Sequenzia",
       "order": 0,
       "visible": true,
@@ -30,7 +29,7 @@
       "name": "Francesco Carmelo Alongi",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/alongio-2.webp",
+      "photo": "/dev/assets/uploads/lol.png",
       "role": "Senior Software Developer",
       "special": false,
       "linkedin": "https://eagle1705.github.io/Portfolio/"
@@ -41,7 +40,7 @@
       "name": "Cristian Amore",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/chistian.webp",
+      "photo": "/dev/assets/uploads/christianamore.png",
       "role": "Junior Marketing e Comunicazione",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/christian-amore-882992258/"
@@ -80,12 +79,23 @@
       "linkedin": "https://www.linkedin.com/in/graziano-lacagnina-03b48b378/"
     },
     {
+      "unit": "management",
+      "dept": "management",
+      "name": "Sergio Pellegrino",
+      "order": 0,
+      "visible": false,
+      "photo": "/dev/assets/uploads/sergiopellegrino.png",
+      "role": "Junior Coordinator Manager - Mechanics",
+      "special": false,
+      "linkedin": "https://www.linkedin.com/in/sergio-pellegrino-093812233/"
+    },
+    {
       "unit": "low_voltage",
       "dept": "elettrica",
       "name": "Lorenzo Buzzurro",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/lobuzz-.webp",
+      "photo": "/dev/assets/uploads/lobuzz.png",
       "role": "Responsabile di Reparto",
       "special": true,
       "linkedin": "https://www.linkedin.com/in/lorenzo-buzzurro-1b44a2273/"
@@ -98,7 +108,7 @@
       "role": "Responsabile di Reparto",
       "dept": "elettrica",
       "unit": "high_voltage",
-      "photo": "/dev/assets/uploads/riccardo-barbagallo.webp"
+      "photo": "/dev/assets/uploads/rbarb.png"
     },
     {
       "special": false,
@@ -115,10 +125,19 @@
       "name": "Giovanni Spadaro",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/giovanni-spadaro.webp",
+      "photo": "/dev/assets/uploads/gvsp.png",
       "role": "Head of Telemetry System Development",
       "special": false,
       "linkedin": "https://giovannispadaro.it"
+    },
+    {
+      "special": false,
+      "visible": true,
+      "order": 0,
+      "name": "Manuel Biancolilla",
+      "role": "Junior LV",
+      "dept": "elettrica",
+      "unit": "low_voltage"
     },
     {
       "special": false,
@@ -135,10 +154,20 @@
       "name": "Vincenzo Grasso",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/vincenzo-grasso.webp",
+      "photo": "",
       "role": "Electronic Engineer",
       "special": false,
       "linkedin": ""
+    },
+    {
+      "special": false,
+      "visible": true,
+      "order": 0,
+      "name": "Gianpiero Maria Marchese",
+      "role": "IT Specialist",
+      "dept": "elettrica",
+      "unit": "low_voltage",
+      "photo": "/dev/assets/uploads/maestro.png"
     },
     {
       "unit": "vehicle_dynamics",
@@ -146,7 +175,7 @@
       "name": "Giorgio Scavo",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/george-scavo.webp",
+      "photo": "/dev/assets/uploads/giorgioscavo5.png",
       "role": "Responsabile di Reparto",
       "special": true,
       "linkedin": "https://www.linkedin.com/in/giorgio-scavo-680633372/"
@@ -157,7 +186,7 @@
       "name": "Alessandro Zappalà",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/alessandro-zeno-zappalà.webp",
+      "photo": "/dev/assets/uploads/zppl.png",
       "role": "Junior DDV",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessandro-zappalà-664b722b6/"
@@ -272,6 +301,15 @@
       "unit": "mechanical_design"
     },
     {
+      "special": false,
+      "visible": true,
+      "order": 0,
+      "name": "Fabio Mergiotti",
+      "role": "Design Engineer",
+      "dept": "meccanica",
+      "unit": "mechanical_design"
+    },
+    {
       "unit": "aerodynamics",
       "dept": "meccanica",
       "name": "Carmelo Trischitta",
@@ -290,7 +328,7 @@
       "role": "Aerodynamics Engineer",
       "dept": "meccanica",
       "unit": "aerodynamics",
-      "photo": "/dev/assets/uploads/giovanni-di-maria-.webp"
+      "photo": "/dev/assets/uploads/fidel.png"
     },
     {
       "unit": "aerodynamics",
@@ -339,7 +377,6 @@
     {
       "unit": "professori",
       "dept": "management",
-      "bio": "Ricercatore di Sistemi di elaborazione delle informazioni",
       "name": "Prof. Gaetano Patti",
       "order": 0,
       "visible": true,
@@ -407,104 +444,6 @@
       "role": "Automation Engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/angelo-pettinato/"
-    },
-    {
-      "unit": "professori",
-      "dept": "management",
-      "bio": "Professore associato di SISTEMI PER L'ENERGIA E L'AMBIENTE",
-      "name": "Prof. Stefano Mauro",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/stefano-mauro.png",
-      "role": "Project Advisor",
-      "special": false,
-      "linkedin": "https://www.dicar.unict.it/docenti/stefano.mauro"
-    },
-    {
-      "unit": "professori",
-      "dept": "management",
-      "bio": "Professoressa associata di Impianti industriali meccanici ",
-      "name": "Natalia Trapani",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/natalia-trapani.png",
-      "role": "Project Advisor",
-      "special": false,
-      "linkedin": "https://www.dieei.unict.it/corsi/l-9/docenti/natalia.trapani"
-    },
-    {
-      "unit": "management",
-      "dept": "management",
-      "name": "Mirko Clari",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/mirko.webp",
-      "role": "Carbon&Cost Member",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/mirkoclari"
-    },
-    {
-      "unit": "management",
-      "dept": "management",
-      "name": "Maria Pia Catania",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/maria-pia-sofia-catania.png",
-      "role": "Junior Business Plan",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/mariapia-catania-693b61402/"
-    },
-    {
-      "unit": "mechanical_design",
-      "dept": "meccanica",
-      "name": "Gaetano Valenti Caniglia",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/gaetano-valenti-caniglia.jpeg",
-      "role": "Design Engineer",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/gaetano-valenti-caniglia-2a5a182b5/"
-    },
-    {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "linkedin": "https://www.linkedin.com/in/alessio-di-stefano-267905380/",
-      "name": "Alessio Di Stefano",
-      "dept": "meccanica",
-      "unit": "aerodynamics",
-      "role": "Junior Aerodynamics Engineer"
-    },
-    {
-      "unit": "vehicle_dynamics",
-      "dept": "meccanica",
-      "name": "Andrea Pio Antonio Terranova",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/andrea-terranova.png",
-      "role": "Vehicle Dynamics Engineer",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/andrea-pio-antonio-terranova-unict/"
-    },
-    {
-      "unit": "low_voltage",
-      "dept": "elettrica",
-      "name": "Flavia Sorbello",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/flavia-sorbello.png",
-      "role": "Automation Engineer",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/flavia-sorbello-371235290/"
-    },
-    {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Giuliano Zafarana",
-      "role": "Automation Engineer",
-      "dept": "elettrica",
-      "unit": "low_voltage"
     }
   ]
 }
