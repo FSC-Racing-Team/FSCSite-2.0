@@ -186,7 +186,7 @@
       "name": "Alessandro Zappalà",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/zppl.png",
+      "photo": "/dev/assets/uploads/alessandro-zeno-zappalà.webp",
       "role": "Junior DDV",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessandro-zappalà-664b722b6/"
@@ -229,7 +229,8 @@
       "name": "Angelo Scammacca",
       "role": "Head of Braking System Development",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "unit": "vehicle_dynamics",
+      "photo": "/dev/assets/uploads/img_6512.jpg"
     },
     {
       "special": false,
