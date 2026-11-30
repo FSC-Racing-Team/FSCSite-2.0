@@ -37,10 +37,10 @@
     {
       "unit": "marketing-comunicazione",
       "dept": "management",
-      "name": "Cristian Amore",
+      "name": "Christian Amore",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/christianamore.png",
+      "photo": "/dev/assets/uploads/chistian.webp",
       "role": "Junior Marketing e Comunicazione",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/christian-amore-882992258/"
@@ -500,17 +500,6 @@
       "role": "Design Engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/gaetano-valenti-caniglia-2a5a182b5?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
-    },
-    {
-      "unit": "management",
-      "dept": "management",
-      "name": "Mirko Clari",
-      "order": 10,
-      "visible": true,
-      "photo": "/images/people/mirko_clari_management.png",
-      "role": "Membro",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/mirkoclari"
     },
     {
       "special": false,
