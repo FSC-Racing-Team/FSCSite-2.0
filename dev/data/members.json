@@ -264,7 +264,7 @@
     },
     {
       "special": false,
-      "visible": true,
+      "visible": false,
       "order": 0,
       "name": "Vincenzo Oliveri",
       "role": "Design Engineer",
