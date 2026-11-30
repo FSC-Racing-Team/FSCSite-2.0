@@ -466,57 +466,57 @@
       "special": false
     },
     {
-      "dept": "meccanica",
       "unit": "vehicle_dynamics",
+      "dept": "meccanica",
       "name": "Andrea Terranova",
       "order": 10,
       "visible": true,
       "photo": "/images/people/andrea_terranova_dinamica del veicolo.png",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/andrea-pio-antonio-terranova-unict/"
     },
     {
-      "dept": "meccanica",
       "unit": "vehicle_dynamics",
+      "dept": "meccanica",
       "name": "Alessio Milazzo",
       "order": 11,
       "visible": true,
       "photo": "",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": ""
     },
     {
-      "dept": "meccanica",
       "unit": "aerodynamics",
+      "dept": "meccanica",
       "name": "Alessio di Stefano",
       "order": 10,
       "visible": true,
       "photo": "",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessio-di-stefano-267905380?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
     },
     {
-      "dept": "meccanica",
       "unit": "mechanical_design",
+      "dept": "meccanica",
       "name": "Gaetano Valenti",
       "order": 10,
       "visible": true,
       "photo": "/images/people/gaetano_valenti_progettazione.png",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/gaetano-valenti-caniglia-2a5a182b5?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
     },
     {
-      "dept": "management",
       "unit": "management",
+      "dept": "management",
       "name": "Mirko Clari",
       "order": 10,
       "visible": true,
       "photo": "/images/people/mirko_clari_management.png",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/mirkoclari"
     }
