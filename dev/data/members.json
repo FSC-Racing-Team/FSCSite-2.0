@@ -35,13 +35,13 @@
       "linkedin": "https://eagle1705.github.io/Portfolio/"
     },
     {
-      "unit": "marketing-comunicazione",
+      "unit": "management",
       "dept": "management",
       "name": "Christian Amore",
       "order": 0,
       "visible": true,
       "photo": "/dev/assets/uploads/chistian.webp",
-      "role": "Junior Marketing e Comunicazione",
+      "role": "Junior Business Plan",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/christian-amore-882992258/"
     },
@@ -378,7 +378,7 @@
       "linkedin": "https://www.dieei.unict.it/docenti/gaetano.patti"
     },
     {
-      "unit": "management",
+      "unit": "marketing-comunicazione",
       "dept": "management",
       "name": "Elisabetta Baldoni",
       "order": 0,
