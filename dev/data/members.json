@@ -520,6 +520,28 @@
       "dept": "management",
       "unit": "management",
       "photo": "/dev/assets/uploads/mirko.webp"
+    },
+    {
+      "unit": "professori",
+      "dept": "management",
+      "name": "Natalia Trapani",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/natalia-trapani.png",
+      "role": "Project Advisor",
+      "special": false,
+      "linkedin": "https://www.dieei.unict.it/docenti/natalia.trapani"
+    },
+    {
+      "unit": "professori",
+      "dept": "management",
+      "name": "Stefano Mauro",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/stefano-mauro.png",
+      "role": "Project Advisor",
+      "special": false,
+      "linkedin": "https://www.dicar.unict.it/docenti/stefano.mauro"
     }
   ]
 }
