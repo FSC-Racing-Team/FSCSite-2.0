@@ -209,7 +209,8 @@
       "name": "Giada Condorelli",
       "role": "Junior DDV",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "unit": "vehicle_dynamics",
+      "linkedin": "https://www.linkedin.com/in/giada-condorelli-68b34b3b7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYUab3WFqSIChRSox6rhNhQ%3D%3D"
     },
     {
       "unit": "vehicle_dynamics",
@@ -223,14 +224,15 @@
       "linkedin": "https://www.linkedin.com/in/carlo-grasso-557b79279/"
     },
     {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Angelo Scammacca",
-      "role": "Head of Braking System Development",
-      "dept": "meccanica",
       "unit": "vehicle_dynamics",
-      "photo": "/dev/assets/uploads/img_6512.jpg"
+      "dept": "meccanica",
+      "name": "Angelo Scammacca",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/img_6512.jpg",
+      "role": "Head of Braking System Development",
+      "special": false,
+      "linkedin": "https://www.linkedin.com/in/angelo-scammacca-5303a6177?utm_source=share_via&utm_content=profile&utm_medium=member_android"
     },
     {
       "special": false,
@@ -239,17 +241,19 @@
       "name": "Danilo Chiarenza",
       "role": "Head of Steering System Development",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "unit": "vehicle_dynamics",
+      "linkedin": "https://www.linkedin.com/in/danilo-chiarenza-3b2488395/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B7um37ItnQJGTfLneZIjwcA%3D%3D"
     },
     {
-      "special": true,
-      "visible": true,
-      "order": 0,
-      "name": "Ettore Ragusa",
-      "role": "Responsabile di Reparto",
-      "dept": "meccanica",
       "unit": "mechanical_design",
-      "photo": "/dev/assets/uploads/ector2.png"
+      "dept": "meccanica",
+      "name": "Ettore Ragusa",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/ector2.png",
+      "role": "Responsabile di Reparto",
+      "special": true,
+      "linkedin": "https://www.linkedin.com/in/ettore-ragusa-94ab68198/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BeZMGBb9WTVecFKej6hI%2Fpg%3D%3D"
     },
     {
       "unit": "mechanical_design",
@@ -313,14 +317,15 @@
       "linkedin": "https://www.linkedin.com/in/carmelo-trischitta/"
     },
     {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Giovanni di Maria",
-      "role": "Aerodynamics Engineer",
-      "dept": "meccanica",
       "unit": "aerodynamics",
-      "photo": "/dev/assets/uploads/giovanni-di-maria-.webp"
+      "dept": "meccanica",
+      "name": "Giovanni di Maria",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/giovanni-di-maria-.webp",
+      "role": "Aerodynamics Engineer",
+      "special": false,
+      "linkedin": "https://www.linkedin.com/in/giovanni-di-maria-676569403/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BZo9do425S12uEgRRyC8gQg%3D%3D"
     },
     {
       "unit": "aerodynamics",
@@ -512,14 +517,15 @@
       "photo": "/dev/assets/uploads/maria-pia-sofia-catania.png"
     },
     {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Mirko Clari",
-      "role": "Carbon & Cost Member",
-      "dept": "management",
       "unit": "management",
-      "photo": "/dev/assets/uploads/mirko.webp"
+      "dept": "management",
+      "name": "Mirko Clari",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/mirko.webp",
+      "role": "Carbon & Cost Member",
+      "special": false,
+      "linkedin": "https://www.linkedin.com/in/mirkoclari/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BIXFIpLhgRPOpl%2FzzKYgDhg%3D%3D"
     },
     {
       "unit": "professori",
