@@ -37,12 +37,13 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
 
   useEffect(() => {
     if (!booted) {
-      setRevealed(false);
       return;
     }
     const handle = window.setTimeout(() => setRevealed(true), 40);
     return () => window.clearTimeout(handle);
   }, [booted]);
+
+  const isRevealed = booted && revealed;
 
   return (
     <section className="page" id="heroPage">
@@ -79,29 +80,46 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
             <nav className="simple-menu" aria-label="Menu">
               <div className="menu-item">
                 <a href="#heroPage" onClick={(e) => { e.preventDefault(); goTo("heroPage"); }}>
-                  Home
+                  homepage
                 </a>
               </div>
+
               <div className="menu-item">
                 <a href="#team" onClick={(e) => { e.preventDefault(); goTo("team"); }}>
                   il team
                 </a>
               </div>
+
+              <div className="menu-item">
+                <a href="#corri-con-noi" onClick={(e) => { e.preventDefault(); goTo("corri-con-noi"); }}>
+                  corri con noi
+                </a>
+              </div>
+
               <div className="menu-item">
                 <a href="#contatti" onClick={(e) => { e.preventDefault(); goTo("contatti"); }}>
-                  Contacts
+                  i nostri contatti
                 </a>
               </div>
+
               <div className="menu-item">
-                <a href="#garage" onClick={(e) => { e.preventDefault(); setMenuOpen(false); window.location.hash = "garage"; }}>
-                  Garage
+                <a href="#sponsor" onClick={(e) => { e.preventDefault(); handleNavigate("sponsor"); }}>
+                  i nostri partners
                 </a>
               </div>
+
               <div className="menu-item">
                 <a href="#faq" onClick={(e) => { e.preventDefault(); handleNavigate("faq"); }}>
-                  FAQ
+                  faq
                 </a>
               </div>
+
+              <div className="menu-item">
+                <a href="#garage" onClick={(e) => { e.preventDefault(); handleNavigate("garage"); }}>
+                  garage
+                </a>
+              </div>
+
               <div className="menu-item">
                 <a href={adminUrl} onClick={(e) => { e.preventDefault(); setMenuOpen(false); window.location.assign(adminUrl); }}>
                   Area Riservata
@@ -116,7 +134,7 @@ export default function Hero({ booted, onNavigate }: HeroProps) {
         <div className="stageBottom">
           <HeroSlideshow />
         </div>
-        <section className={`reveal ${revealed ? "is-on" : ""}`}>
+        <section className={`reveal ${isRevealed ? "is-on" : ""}`}>
           <div className="wipe" />
           <div className="inner heroCentral">
             <div className="heroRight">

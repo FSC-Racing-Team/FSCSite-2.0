@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 interface PageDrawerMenuProps {
   onNavigate: (page: string) => void;
-  currentSection: "management" | "management-strategy" | "management-marketing" | "management-prof" | "electric-hv" | "electric-lv" | "mech-vd" | "mech-design" | "mech-aero" | "garage" | "faq";
+  currentSection: "management" | "management-strategy" | "management-marketing" | "management-prof" | "electric-powertrain" | "electric-safety" | "electric-control" | "mech-vd" | "mech-design" | "mech-aero" | "garage" | "faq" | "sponsor";
 }
 
 export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
@@ -12,9 +12,11 @@ export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
 
   const goHomeAndScroll = (sectionId: string) => {
     onNavigate("home");
-    window.setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   };
 
   const handleNavigate = (page: string) => {
@@ -77,7 +79,7 @@ export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
                     onNavigate("home");
                   }}
                 >
-                  Home
+                  homepage
                 </a>
               </div>
 
@@ -96,6 +98,19 @@ export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
 
               <div className="menu-item">
                 <a
+                  href="#corri-con-noi"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    goHomeAndScroll("corri-con-noi");
+                  }}
+                >
+                  corri con noi
+                </a>
+              </div>
+
+              <div className="menu-item">
+                <a
                   href="#contatti"
                   onClick={(e) => {
                     e.preventDefault();
@@ -103,7 +118,31 @@ export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
                     goHomeAndScroll("contatti");
                   }}
                 >
-                  Contacts
+                  i nostri contatti
+                </a>
+              </div>
+
+              <div className="menu-item">
+                <a
+                  href="#sponsor"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigate("sponsor");
+                  }}
+                >
+                  i nostri partners
+                </a>
+              </div>
+
+              <div className="menu-item">
+                <a
+                  href="#faq"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigate("faq");
+                  }}
+                >
+                  faq
                 </a>
               </div>
 
@@ -116,19 +155,7 @@ export default function PageDrawerMenu({ onNavigate }: PageDrawerMenuProps) {
                     onNavigate("garage");
                   }}
                 >
-                  Garage
-                </a>
-              </div>
-
-              <div className="menu-item">
-                <a
-                  href="#faq"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigate("faq");
-                  }}
-                >
-                  FAQ
+                  garage
                 </a>
               </div>
 

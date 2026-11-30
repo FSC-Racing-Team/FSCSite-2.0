@@ -1,8 +1,7 @@
 // designed by alongio
 import { useEffect, useState } from "react";
 import HomePage from "./components/HomePage";
-import ElectricHighVoltagePage from "./components/ElectricHighVoltagePage";
-import ElectricLowVoltagePage from "./components/ElectricLowVoltagePage";
+import ElectricDivisionPage from "./components/ElectricDivisionPage";
 import MechVehicleDynamicsPage from "./components/MechVehicleDynamicsPage";
 import MechMechanicalDesignPage from "./components/MechMechanicalDesignPage";
 import MechAerodynamicsPage from "./components/MechAerodynamicsPage";
@@ -12,18 +11,27 @@ import ManagementProfessoriPage from "./components/ManagementProfessoriPage";
 import GaragePage from "./components/GaragePage";
 import AdminPage from "./components/AdminPage";
 import FAQPage from "./components/FAQPage";
+import PartnersPage from "./components/PartnersPage";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>("home");
 
   const resolveRouteFromHash = (hashValue: string): string => {
-    const hash = hashValue.toLowerCase().trim();
+    const hash = hashValue.replace(/^#/, "").toLowerCase().trim();
     if (!hash) {
       return "home";
     }
 
     if (hash === "electric") {
-      return "electric-hv";
+      return "electric-powertrain";
+    }
+
+    if (hash === "electric-hv") {
+      return "electric-powertrain";
+    }
+
+    if (hash === "electric-lv") {
+      return "electric-safety";
     }
 
     if (hash === "mech") {
@@ -36,8 +44,9 @@ export default function App() {
 
     if (
       hash === "home" ||
-      hash === "electric-hv" ||
-      hash === "electric-lv" ||
+      hash === "electric-powertrain" ||
+      hash === "electric-safety" ||
+      hash === "electric-control" ||
       hash === "mech-vd" ||
       hash === "mech-design" ||
       hash === "mech-aero" ||
@@ -46,6 +55,7 @@ export default function App() {
       hash === "management-prof" ||
       hash === "garage" ||
       hash === "faq" ||
+      hash === "sponsor" ||
       hash === "admin"
     ) {
       return hash;
@@ -92,12 +102,12 @@ export default function App() {
     setCurrentPage(normalizedPage);
   };
 
-  if (currentPage === "electric-hv") {
-    return <ElectricHighVoltagePage onNavigate={navigateTo} />;
-  }
-
-  if (currentPage === "electric-lv") {
-    return <ElectricLowVoltagePage onNavigate={navigateTo} />;
+  if (
+    currentPage === "electric-powertrain" ||
+    currentPage === "electric-safety" ||
+    currentPage === "electric-control"
+  ) {
+    return <ElectricDivisionPage onNavigate={navigateTo} division={currentPage} />;
   }
 
   if (currentPage === "mech-vd") {
@@ -136,6 +146,9 @@ export default function App() {
     return <FAQPage onNavigate={navigateTo} />;
   }
 
+  if (currentPage === "sponsor") {
+    return <PartnersPage onNavigate={navigateTo} />;
+  }
+
   return <HomePage onNavigate={navigateTo} />;
 }
-
