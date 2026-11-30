@@ -320,7 +320,7 @@
       "role": "Aerodynamics Engineer",
       "dept": "meccanica",
       "unit": "aerodynamics",
-      "photo": "/dev/assets/uploads/fidel.png"
+      "photo": "/dev/assets/uploads/giovanni-di-maria.png"
     },
     {
       "unit": "aerodynamics",
@@ -486,7 +486,7 @@
       "order": 10,
       "visible": true,
       "photo": "",
-      "role": "Membro",
+      "role": "Junior Aerodynamics engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessio-di-stefano-267905380?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
     },
