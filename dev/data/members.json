@@ -517,17 +517,6 @@
       "photo": "/dev/assets/uploads/maria-pia-sofia-catania.png"
     },
     {
-      "unit": "management",
-      "dept": "management",
-      "name": "Mirko Clari",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/mirko.webp",
-      "role": "Carbon & Cost Member",
-      "special": false,
-      "linkedin": "https://www.linkedin.com/in/mirkoclari/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BIXFIpLhgRPOpl%2FzzKYgDhg%3D%3D"
-    },
-    {
       "unit": "professori",
       "dept": "management",
       "name": "Natalia Trapani",
