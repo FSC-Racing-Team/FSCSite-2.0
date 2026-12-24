@@ -308,23 +308,12 @@
     {
       "unit": "aerodynamics",
       "dept": "meccanica",
-      "name": "Carmelo Trischitta",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/carmelotrischitta.png",
-      "role": "Responsabile di Reparto",
-      "special": true,
-      "linkedin": "https://www.linkedin.com/in/carmelo-trischitta/"
-    },
-    {
-      "unit": "aerodynamics",
-      "dept": "meccanica",
       "name": "Giovanni di Maria",
       "order": 0,
       "visible": true,
       "photo": "/dev/assets/uploads/giovanni-di-maria-.webp",
       "role": "Aerodynamics Engineer",
-      "special": false,
+      "special": true,
       "linkedin": "https://www.linkedin.com/in/giovanni-di-maria-676569403/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BZo9do425S12uEgRRyC8gQg%3D%3D"
     },
     {
