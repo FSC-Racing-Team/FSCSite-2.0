@@ -1,0 +1,30 @@
+{
+  "gold": [
+    {
+      "name": "ONI Welding",
+      "logo": "/images/ONI WELDING.png",
+      "url": "",
+      "visible": true
+    },
+    {
+      "name": "Palmeri",
+      "logo": "/images/PALMERI.png",
+      "url": "",
+      "visible": true
+    },
+    {
+      "name": "Siemens",
+      "logo": "/images/SIEMENS.png",
+      "url": "",
+      "visible": true
+    },
+    {
+      "name": "VI-grade",
+      "logo": "/images/vi-grade_red (2).png",
+      "url": "https://www.vi-grade.com/",
+      "visible": true
+    }
+  ],
+  "silver": [],
+  "bronze": []
+}

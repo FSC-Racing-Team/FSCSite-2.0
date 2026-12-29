@@ -14,20 +14,15 @@ React, TypeScript, Vite, Tailwind CSS, Three.js, GSAP, Decap CMS e GitHub Pages.
 ## Modificare membri e foto (CMS)
 
 1. Apri [www.fscracing.it/admin/](https://www.fscracing.it/admin/) ed entra con un account GitHub che può scrivere sul repository.
-2. Vai su **Team (DEV) → Persone**, fai le modifiche e premi **Publish → Publish now**.
+2. In **Team (DEV)** scegli **Persone** o **Sponsor**, fai le modifiche e premi **Publish → Publish now**.
 3. Attendi il segno verde nella scheda **Actions** di GitHub, poi ricarica il sito con Ctrl+F5.
 
-Reparto e sottoreparto devono corrispondere:
+**Persone:** c’è un riquadro per ogni reparto. Per spostare qualcuno, aggiungilo nel nuovo reparto e cancellalo dal vecchio.
 
-| Reparto | Sottoreparti |
-| --- | --- |
-| Management | Management, Marketing e Comunicazione, Professori |
-| Elettrica | Powertrain, Safety and Wiring, Control System |
-| Meccanica | Vehicle Dynamics, Mechanical Design, Aerodinamica |
-
-- Per nascondere una persona, disattiva **Visibile**.
+- Per nascondere una persona, disattiva **Visibile**. Chi è in **Non assegnati** non compare.
 - In ogni reparto compaiono prima i capi reparto, poi gli altri in base a **Ordine** e nome.
-- Gli sponsor non sono ancora nel CMS: si trovano in `src/components/PartnersPage.tsx`.
+
+**Sponsor:** riquadri **Gold**, **Silver** e **Bronze**, con nome, logo, sito web facoltativo (con `https://`) e visibilità. L’ordine si cambia trascinando. I livelli vuoti non compaiono.
 
 ## Lavorare in locale
 
@@ -48,7 +43,7 @@ In un secondo terminale esegui `npm run decap:proxy`, poi apri http://localhost:
 
 > **Se ti chiede di accedere con GitHub, non farlo:** il proxy non è in uso e scriveresti sul `main` online.
 
-Per annullare le prove sui membri: `git restore public/dev/data/members.json`, poi elimina le eventuali foto di prova.
+Per annullare le prove: `git restore public/dev/data`, poi elimina le eventuali foto di prova.
 
 ### GitHub Codespaces
 
@@ -90,7 +85,8 @@ Il merge della Pull Request pubblica il sito. Ricorda che il CMS crea commit su 
 .github/workflows/pages.yml    pubblicazione automatica
 public/admin/                  Decap CMS e sua configurazione
 public/dev/data/members.json   dati dei membri
-public/dev/assets/uploads/     foto caricate dal CMS
+public/dev/data/sponsors.json  dati degli sponsor
+public/dev/assets/uploads/     foto e loghi caricati dal CMS
 public/images/                 altre immagini del sito
 src/components/                pagine e componenti
 src/lib/teamMembers.ts         lettura dei membri

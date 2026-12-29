@@ -26,8 +26,6 @@ export interface TeamMember {
 interface DecapMemberRaw {
   name?: string;
   role?: string;
-  dept?: string;
-  unit?: string;
   bio?: string;
   linkedin?: string;
   special?: boolean;
@@ -60,60 +58,28 @@ function normalizePublicUrl(value: string): string {
   return `${BASE_URL}${trimmed.replace(/^\/+/, "")}`;
 }
 
-function mapDepartmentFromDecap(raw: DecapMemberRaw): TeamDepartment | null {
-  const dept = (raw.dept || "").toLowerCase().trim();
-  const unit = (raw.unit || "").toLowerCase().trim();
+// Sezione del CMS -> pagina del sito. "unassigned" non compare sul sito.
+const SECTIONS: Record<string, TeamDepartment> = {
+  management: "management",
+  "marketing-comunicazione": "marketing-comunicazione",
+  professori: "professori",
+  powertrain: "electric-powertrain",
+  safety_wiring: "electric-safety",
+  control_system: "electric-control",
+  vehicle_dynamics: "mech-vd",
+  mechanical_design: "mech-design",
+  aerodynamics: "mech-aero"
+};
 
-  if (dept === "management") {
-    if (unit === "marketing-comunicazione") {
-      return "marketing-comunicazione";
-    }
-    if (unit === "professori") {
-      return "professori";
-    }
-    return "management";
-  }
-
-  if (dept === "elettrica") {
-    if (unit === "powertrain") {
-      return "electric-powertrain";
-    }
-    if (unit === "safety_wiring") {
-      return "electric-safety";
-    }
-    if (unit === "control_system") {
-      return "electric-control";
-    }
-    return null;
-  }
-
-  if (dept === "meccanica") {
-    if (unit === "vehicle_dynamics") {
-      return "mech-vd";
-    }
-    if (unit === "mechanical_design") {
-      return "mech-design";
-    }
-    if (unit === "aerodynamics") {
-      return "mech-aero";
-    }
-    return null;
-  }
-
-  return null;
-}
-
-function toTeamMember(raw: DecapMemberRaw, index: number): TeamMember | null {
-  const department = mapDepartmentFromDecap(raw);
+function toTeamMember(raw: DecapMemberRaw, department: TeamDepartment, index: number): TeamMember | null {
   const name = (raw.name || "").trim();
   const role = (raw.role || "").trim();
-  if (!department || !name) {
+  if (!name) {
     return null;
   }
 
-  const safeUnit = (raw.unit || "member").replace(/[^a-z0-9_-]+/gi, "-");
   return {
-    id: `${department}-${safeUnit}-${index}`,
+    id: `${department}-${index}`,
     department,
     name,
     role,
@@ -132,9 +98,11 @@ export async function loadMembers(): Promise<TeamMember[]> {
     throw new Error(`members.json: HTTP ${response.status}`);
   }
 
-  const payload = (await response.json()) as { members?: DecapMemberRaw[] };
-  return (payload.members ?? [])
-    .filter((member) => member.visible !== false)
-    .map((member, index) => toTeamMember(member, index))
-    .filter((member): member is TeamMember => Boolean(member));
+  const payload = (await response.json()) as Record<string, DecapMemberRaw[] | undefined>;
+  return Object.entries(SECTIONS).flatMap(([section, department]) =>
+    (payload[section] ?? [])
+      .filter((member) => member.visible !== false)
+      .map((member, index) => toTeamMember(member, department, index))
+      .filter((member): member is TeamMember => Boolean(member))
+  );
 }
