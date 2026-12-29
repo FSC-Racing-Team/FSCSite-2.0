@@ -850,15 +850,3 @@
   position: relative;
   z-index: 3;
 }
-
-/* Riquadri allineati in alto, anche quando un ruolo va su più righe */
-body .dept-members .dept-members-layout > div.dept-members-regular,
-body .dept-members .dept-members-layout > div.dept-members-leads {
-  align-items: flex-start;
-}
-
-
-/* Se si carica una foto verticale, il taglio avviene in basso e non sulla testa */
-body .dept-members .dept-members-layout .dept-member-card .dept-member-avatar-wrap .dept-member-avatar {
-  object-position: 50% 0;
-}
