@@ -1,3 +1,5 @@
+> **Nuovo flusso:** il sito si pubblica da `main` con GitHub Actions. Le sezioni su `gh-pages` e `npm run deploy` sono superate: vedi `GUIDA-LOCALE.md`.
+
 # FSC Site 2.0
 
 Sito ufficiale FSC Racing Team sviluppato con **React + TypeScript + Vite**.

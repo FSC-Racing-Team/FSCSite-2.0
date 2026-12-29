@@ -1,12 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
-import {
-  getMembersByDepartment,
-  hasManualMembersOverride,
-  loadMembersFromDecapFile,
-  syncTeamMembersFromRemote,
-  type TeamDepartment,
-  type TeamMember
-} from "../lib/teamMembers";
+import { useEffect, useState } from "react";
+import { loadMembers, type TeamMember } from "../lib/teamMembers";
+import type { TeamDepartment } from "../lib/teamMembers";
 
 interface DepartmentMembersProps {
   title: string;
@@ -14,67 +8,25 @@ interface DepartmentMembersProps {
 }
 
 export default function DepartmentMembers({ title, department }: DepartmentMembersProps) {
-  const [version, setVersion] = useState(0);
-
-  useEffect(() => {
-    const onUpdate = () => setVersion((value) => value + 1);
-    const onStorage = (event: StorageEvent) => {
-      if (event.key?.includes("fsc-team-members")) {
-        onUpdate();
-      }
-    };
-
-    window.addEventListener("fsc-members-updated", onUpdate);
-    window.addEventListener("storage", onStorage);
-    return () => {
-      window.removeEventListener("fsc-members-updated", onUpdate);
-      window.removeEventListener("storage", onStorage);
-    };
-  }, []);
+  const [allMembers, setAllMembers] = useState<TeamMember[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
-
-    const loadRemoteMembers = async () => {
-      if (hasManualMembersOverride()) {
-        return;
-      }
-
-      const members = await loadMembersFromDecapFile();
-      if (!active || !members) {
-        return;
-      }
-
-      if (syncTeamMembersFromRemote(members)) {
-        setVersion((value) => value + 1);
-      }
-    };
-
-    void loadRemoteMembers();
-    const timer = window.setInterval(() => {
-      void loadRemoteMembers();
-    }, 15000);
-
-    return () => {
-      active = false;
-      window.clearInterval(timer);
-    };
+    loadMembers()
+      .then((loaded) => { if (active) setAllMembers(loaded); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
   }, []);
 
-  const members = useMemo(() => {
-    return getMembersByDepartment(department)
-      .sort((first, second) => {
-        if (first.cardSize !== second.cardSize) {
-          return first.cardSize === "lead" ? -1 : 1;
-        }
-        const firstOrder = first.order ?? 0;
-        const secondOrder = second.order ?? 0;
-        if (firstOrder !== secondOrder) {
-          return firstOrder - secondOrder;
-        }
-        return first.name.localeCompare(second.name);
-      });
-  }, [department, version]);
+  const members = (allMembers ?? [])
+    .filter((member) => member.department === department)
+    .sort((first, second) => {
+      if (first.cardSize !== second.cardSize) {
+        return first.cardSize === "lead" ? -1 : 1;
+      }
+      return (first.order ?? 0) - (second.order ?? 0) || first.name.localeCompare(second.name);
+    });
 
   const leadMembers = members.filter((member) => member.cardSize === "lead");
   const regularMembers = members.filter((member) => member.cardSize !== "lead");
@@ -130,7 +82,9 @@ export default function DepartmentMembers({ title, department }: DepartmentMembe
     <section className="dept-members" aria-label={`${title} team members`}>
       <h3 className="dept-members-title">{title}</h3>
       {members.length === 0 ? (
-        <p className="dept-members-empty">Nessun membro configurato per questa area.</p>
+        <p className="dept-members-empty">
+          {failed ? "Impossibile caricare i membri." : allMembers ? "Nessun membro configurato per questa area." : "Caricamento…"}
+        </p>
       ) : (
         <div className={`dept-members-layout${leadMembers.length === 0 ? " dept-members-layout--no-leads" : ""}`}>
           {leadMembers.length > 0 ? (

@@ -6,7 +6,7 @@ interface AdminPageProps {
 }
 
 export default function AdminPage({ onNavigate }: AdminPageProps) {
-  const decapAdminUrl = `${import.meta.env.BASE_URL}admin/`;
+  const decapAdminUrl = `${import.meta.env.BASE_URL}admin/index.html`;
 
   useEffect(() => {
     window.location.replace(decapAdminUrl);

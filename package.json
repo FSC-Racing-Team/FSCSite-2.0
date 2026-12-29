@@ -11,8 +11,8 @@
     "build:pages": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build:pages",
-    "deploy": "gh-pages -d dist"
+    "check:members": "node scripts/check-members.mjs",
+    "migra": "node scripts/migra-da-gh-pages.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

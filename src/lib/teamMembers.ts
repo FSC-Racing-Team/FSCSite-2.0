@@ -1,5 +1,3 @@
-import teamMembersData from "../data/team-members.json";
-
 export type TeamDepartment =
   | "electric-powertrain"
   | "electric-safety"
@@ -38,13 +36,7 @@ interface DecapMemberRaw {
   order?: number;
 }
 
-const STORAGE_KEY = "fsc-team-members-v1";
-const SOURCE_KEY = "fsc-team-members-source-v1";
-const SOURCE_UPDATED_AT_KEY = "fsc-team-members-source-updated-at-v1";
 const BASE_URL = import.meta.env.BASE_URL;
-const MANUAL_OVERRIDE_TTL_MS = 5 * 60 * 1000;
-
-type TeamMembersSource = "seed" | "remote" | "manual";
 
 function normalizePublicUrl(value: string): string {
   const trimmed = value.trim();
@@ -66,156 +58,6 @@ function normalizePublicUrl(value: string): string {
   }
 
   return `${BASE_URL}${trimmed.replace(/^\/+/, "")}`;
-}
-
-export const TEAM_DEPARTMENT_OPTIONS: { value: TeamDepartment; label: string }[] = [
-  { value: "electric-powertrain", label: "Elettrica — Powertrain" },
-  { value: "electric-safety", label: "Elettrica — Safety and Wiring" },
-  { value: "electric-control", label: "Elettrica — Control System" },
-  { value: "mech-vd", label: "Meccanica — Vehicle Dynamics" },
-  { value: "mech-design", label: "Meccanica — Mechanical Design" },
-  { value: "mech-aero", label: "Meccanica — Aerodynamics" },
-  { value: "management", label: "Management" },
-  { value: "marketing-comunicazione", label: "Marketing e Comunicazione" },
-  { value: "professori", label: "Professori" }
-];
-
-const defaultMembers: TeamMember[] = (teamMembersData.members || []) as TeamMember[];
-
-function isBrowser() {
-  return typeof window !== "undefined";
-}
-
-function emitMembersUpdate() {
-  if (!isBrowser()) {
-    return;
-  }
-  window.dispatchEvent(new CustomEvent("fsc-members-updated"));
-}
-
-function safeParseMembers(value: string | null): TeamMember[] | null {
-  if (!value) {
-    return null;
-  }
-  try {
-    const parsed = JSON.parse(value) as TeamMember[];
-    if (!Array.isArray(parsed)) {
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function getTeamMembers(): TeamMember[] {
-  if (!isBrowser()) {
-    return defaultMembers;
-  }
-
-  const parsed = safeParseMembers(window.localStorage.getItem(STORAGE_KEY));
-  if (parsed && parsed.length > 0) {
-    return parsed;
-  }
-
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultMembers));
-  if (!window.localStorage.getItem(SOURCE_KEY)) {
-    window.localStorage.setItem(SOURCE_KEY, "seed");
-  }
-  return defaultMembers;
-}
-
-function readMembersSource(): TeamMembersSource {
-  if (!isBrowser()) {
-    return "seed";
-  }
-
-  const value = (window.localStorage.getItem(SOURCE_KEY) || "").trim().toLowerCase();
-  if (value === "manual" || value === "remote" || value === "seed") {
-    return value;
-  }
-
-  return "seed";
-}
-
-function readSourceUpdatedAt(): number {
-  if (!isBrowser()) {
-    return 0;
-  }
-
-  const raw = window.localStorage.getItem(SOURCE_UPDATED_AT_KEY) || "0";
-  const parsed = Number.parseInt(raw, 10);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-export function hasManualMembersOverride(): boolean {
-  if (readMembersSource() !== "manual") {
-    return false;
-  }
-
-  const updatedAt = readSourceUpdatedAt();
-  if (!updatedAt) {
-    return false;
-  }
-
-  return Date.now() - updatedAt < MANUAL_OVERRIDE_TTL_MS;
-}
-
-export function saveTeamMembers(members: TeamMember[], source: TeamMembersSource = "manual") {
-  if (!isBrowser()) {
-    return;
-  }
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
-  window.localStorage.setItem(SOURCE_KEY, source);
-  window.localStorage.setItem(SOURCE_UPDATED_AT_KEY, `${Date.now()}`);
-  emitMembersUpdate();
-}
-
-export function syncTeamMembersFromRemote(members: TeamMember[]): boolean {
-  if (!isBrowser() || members.length === 0) {
-    return false;
-  }
-
-  if (hasManualMembersOverride()) {
-    return false;
-  }
-
-  const current = getTeamMembers();
-  const currentJson = JSON.stringify(current);
-  const nextJson = JSON.stringify(members);
-  if (currentJson === nextJson) {
-    return false;
-  }
-
-  saveTeamMembers(members, "remote");
-  return true;
-}
-
-export function addTeamMember(member: TeamMember) {
-  const members = getTeamMembers();
-  members.push(member);
-  saveTeamMembers(members);
-}
-
-export function removeTeamMember(memberId: string) {
-  const members = getTeamMembers().filter((member) => member.id !== memberId);
-  saveTeamMembers(members);
-}
-
-export function getMembersByDepartment(department: TeamDepartment): TeamMember[] {
-  return getTeamMembers()
-    .filter((member) => member.department === department)
-    .sort((first, second) => {
-      if (first.cardSize === second.cardSize) {
-        const firstOrder = first.order ?? 0;
-        const secondOrder = second.order ?? 0;
-        if (firstOrder !== secondOrder) {
-          return firstOrder - secondOrder;
-        }
-        return first.name.localeCompare(second.name);
-      }
-      return first.cardSize === "lead" ? -1 : 1;
-    });
 }
 
 function mapDepartmentFromDecap(raw: DecapMemberRaw): TeamDepartment | null {
@@ -283,32 +125,16 @@ function toTeamMember(raw: DecapMemberRaw, index: number): TeamMember | null {
   };
 }
 
-export async function loadMembersFromDecapFile(): Promise<TeamMember[] | null> {
-  if (!isBrowser()) {
-    return null;
+// Unica fonte dei membri: il JSON gestito dal CMS. Nessuna copia nel browser.
+export async function loadMembers(): Promise<TeamMember[]> {
+  const response = await fetch(`${BASE_URL}dev/data/members.json?t=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`members.json: HTTP ${response.status}`);
   }
 
-  try {
-    const membersUrl = `${import.meta.env.BASE_URL}dev/data/members.json?t=${Date.now()}`;
-    const response = await fetch(membersUrl, { cache: "no-store" });
-    if (!response.ok) {
-      return null;
-    }
-
-    const payload = (await response.json()) as { members?: DecapMemberRaw[] };
-    const rawMembers = Array.isArray(payload.members) ? payload.members : [];
-
-    const mapped = rawMembers
-      .filter((member) => member.visible !== false)
-      .map((member, index) => toTeamMember(member, index))
-      .filter((member): member is TeamMember => Boolean(member));
-
-    if (mapped.length === 0) {
-      return null;
-    }
-
-    return mapped;
-  } catch {
-    return null;
-  }
+  const payload = (await response.json()) as { members?: DecapMemberRaw[] };
+  return (payload.members ?? [])
+    .filter((member) => member.visible !== false)
+    .map((member, index) => toTeamMember(member, index))
+    .filter((member): member is TeamMember => Boolean(member));
 }

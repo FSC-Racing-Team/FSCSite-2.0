@@ -29,19 +29,19 @@
       "name": "Francesco Carmelo Alongi",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/lol.png",
+      "photo": "/dev/assets/uploads/alongio-2.webp",
       "role": "Senior Software Developer",
       "special": false,
       "linkedin": "https://eagle1705.github.io/Portfolio/"
     },
     {
-      "unit": "marketing-comunicazione",
+      "unit": "management",
       "dept": "management",
-      "name": "Cristian Amore",
+      "name": "Christian Amore",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/christianamore.png",
-      "role": "Junior Marketing e Comunicazione",
+      "photo": "/dev/assets/uploads/chistian.webp",
+      "role": "Junior Business Plan",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/christian-amore-882992258/"
     },
@@ -125,8 +125,8 @@
       "name": "Giovanni Spadaro",
       "order": 3,
       "visible": true,
-      "photo": "/dev/assets/uploads/gvsp.png",
-      "role": "Head of Telemetry System Development",
+      "photo": "/dev/assets/uploads/giovanni-spadaro.webp",
+      "role": "Head Of Telemetry System Development",
       "special": false,
       "linkedin": "https://giovannispadaro.it"
     },
@@ -186,7 +186,7 @@
       "name": "Alessandro Zappalà",
       "order": 0,
       "visible": true,
-      "photo": "/dev/assets/uploads/zppl.png",
+      "photo": "/dev/assets/uploads/alessandro-zeno-zappalà.webp",
       "role": "Junior DDV",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessandro-zappalà-664b722b6/"
@@ -209,7 +209,8 @@
       "name": "Giada Condorelli",
       "role": "Junior DDV",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "unit": "vehicle_dynamics",
+      "linkedin": "https://www.linkedin.com/in/giada-condorelli-68b34b3b7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYUab3WFqSIChRSox6rhNhQ%3D%3D"
     },
     {
       "unit": "vehicle_dynamics",
@@ -223,13 +224,15 @@
       "linkedin": "https://www.linkedin.com/in/carlo-grasso-557b79279/"
     },
     {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Angelo Scammacca",
-      "role": "Head of Braking System Development",
+      "unit": "vehicle_dynamics",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "name": "Angelo Scammacca",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/img_6512.jpg",
+      "role": "Head of Braking System Development",
+      "special": false,
+      "linkedin": "https://www.linkedin.com/in/angelo-scammacca-5303a6177?utm_source=share_via&utm_content=profile&utm_medium=member_android"
     },
     {
       "special": false,
@@ -238,17 +241,19 @@
       "name": "Danilo Chiarenza",
       "role": "Head of Steering System Development",
       "dept": "meccanica",
-      "unit": "vehicle_dynamics"
+      "unit": "vehicle_dynamics",
+      "linkedin": "https://www.linkedin.com/in/danilo-chiarenza-3b2488395/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B7um37ItnQJGTfLneZIjwcA%3D%3D"
     },
     {
-      "special": true,
-      "visible": true,
-      "order": 0,
-      "name": "Ettore Ragusa",
-      "role": "Responsabile di Reparto",
-      "dept": "meccanica",
       "unit": "mechanical_design",
-      "photo": "/dev/assets/uploads/ector2.png"
+      "dept": "meccanica",
+      "name": "Ettore Ragusa",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/ector2.png",
+      "role": "Responsabile di Reparto",
+      "special": true,
+      "linkedin": "https://www.linkedin.com/in/ettore-ragusa-94ab68198/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BeZMGBb9WTVecFKej6hI%2Fpg%3D%3D"
     },
     {
       "unit": "mechanical_design",
@@ -263,7 +268,7 @@
     },
     {
       "special": false,
-      "visible": true,
+      "visible": false,
       "order": 0,
       "name": "Vincenzo Oliveri",
       "role": "Design Engineer",
@@ -301,34 +306,15 @@
       "unit": "mechanical_design"
     },
     {
-      "special": false,
-      "visible": true,
-      "order": 0,
-      "name": "Fabio Mergiotti",
-      "role": "Design Engineer",
-      "dept": "meccanica",
-      "unit": "mechanical_design"
-    },
-    {
       "unit": "aerodynamics",
       "dept": "meccanica",
-      "name": "Carmelo Trischitta",
-      "order": 0,
-      "visible": true,
-      "photo": "/dev/assets/uploads/carmelotrischitta.png",
-      "role": "Responsabile di Reparto",
-      "special": true,
-      "linkedin": "https://www.linkedin.com/in/carmelo-trischitta/"
-    },
-    {
-      "special": false,
-      "visible": true,
-      "order": 0,
       "name": "Giovanni di Maria",
+      "order": 0,
+      "visible": true,
+      "photo": "/dev/assets/uploads/giovanni-di-maria-.webp",
       "role": "Aerodynamics Engineer",
-      "dept": "meccanica",
-      "unit": "aerodynamics",
-      "photo": "/dev/assets/uploads/fidel.png"
+      "special": true,
+      "linkedin": "https://www.linkedin.com/in/giovanni-di-maria-676569403/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BZo9do425S12uEgRRyC8gQg%3D%3D"
     },
     {
       "unit": "aerodynamics",
@@ -386,7 +372,7 @@
       "linkedin": "https://www.dieei.unict.it/docenti/gaetano.patti"
     },
     {
-      "unit": "management",
+      "unit": "marketing-comunicazione",
       "dept": "management",
       "name": "Elisabetta Baldoni",
       "order": 0,
@@ -421,7 +407,7 @@
       "visible": true,
       "order": 4,
       "name": "Cristiano Calì",
-      "role": "IT Specialist",
+      "role": "IT specialist",
       "dept": "elettrica",
       "unit": "control_system"
     },
@@ -430,7 +416,7 @@
       "visible": true,
       "order": 5,
       "name": "Gabriele Cassaniti",
-      "role": "IT Specialist",
+      "role": "IT specialist",
       "dept": "elettrica",
       "unit": "control_system"
     },
@@ -451,8 +437,8 @@
       "name": "Flavia Sorbello",
       "order": 1,
       "visible": true,
-      "photo": "",
-      "role": "Membro",
+      "photo": "/dev/assets/uploads/flavia-sorbello.png",
+      "role": "Automation Engineer",
       "special": false
     },
     {
@@ -462,63 +448,73 @@
       "order": 2,
       "visible": true,
       "photo": "",
-      "role": "Membro",
+      "role": "Automation Engineer",
       "special": false
     },
     {
-      "dept": "meccanica",
       "unit": "vehicle_dynamics",
+      "dept": "meccanica",
       "name": "Andrea Terranova",
       "order": 10,
       "visible": true,
       "photo": "/images/people/andrea_terranova_dinamica del veicolo.png",
-      "role": "",
+      "role": "Vehicle dynamics engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/andrea-pio-antonio-terranova-unict/"
     },
     {
-      "dept": "meccanica",
       "unit": "vehicle_dynamics",
+      "dept": "meccanica",
       "name": "Alessio Milazzo",
       "order": 11,
       "visible": true,
       "photo": "",
-      "role": "",
+      "role": "Membro",
       "special": false,
       "linkedin": ""
     },
     {
-      "dept": "meccanica",
       "unit": "aerodynamics",
+      "dept": "meccanica",
       "name": "Alessio di Stefano",
       "order": 10,
       "visible": true,
       "photo": "",
-      "role": "",
+      "role": "Junior Aerodynamics engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/alessio-di-stefano-267905380?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
     },
     {
-      "dept": "meccanica",
       "unit": "mechanical_design",
+      "dept": "meccanica",
       "name": "Gaetano Valenti",
       "order": 10,
       "visible": true,
       "photo": "/images/people/gaetano_valenti_progettazione.png",
-      "role": "",
+      "role": "Design Engineer",
       "special": false,
       "linkedin": "https://www.linkedin.com/in/gaetano-valenti-caniglia-2a5a182b5?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
     },
     {
+      "special": false,
+      "visible": true,
+      "order": 0,
+      "name": "Maria Pia Catania",
+      "role": "Junior Business Plan",
       "dept": "management",
       "unit": "management",
-      "name": "Mirko Clari",
-      "order": 10,
+      "photo": "/dev/assets/uploads/maria-pia-sofia-catania.png"
+    },
+    {
+      "unit": "professori",
+      "dept": "management",
+      "name": "Natalia Trapani",
+      "order": 0,
       "visible": true,
-      "photo": "/images/people/mirko_clari_management.png",
-      "role": "",
+      "photo": "/dev/assets/uploads/natalia-trapani.png",
+      "role": "Project Advisor",
       "special": false,
-      "linkedin": "https://www.linkedin.com/in/mirkoclari"
+      "linkedin": "https://www.dieei.unict.it/docenti/natalia.trapani"
     }
   ]
 }

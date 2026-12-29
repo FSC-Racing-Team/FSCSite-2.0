@@ -5,12 +5,15 @@ logo:
 backend:
   name: github
   repo: FSC-Racing-Team/FSCSite-2.0
-  branch: gh-pages
+  branch: main
   base_url: https://fscracing-decap-proxy.fsc-generale.workers.dev
   auth_endpoint: /auth
 
-media_folder: "dev/assets/uploads"
+media_folder: "public/dev/assets/uploads"
 public_folder: "/dev/assets/uploads"
+
+# Usato solo su localhost, con "npm run decap:proxy"
+local_backend: true
 
 collections:
   - name: "team"
@@ -18,7 +21,7 @@ collections:
     files:
       - label: "Persone"
         name: "members"
-        file: "dev/data/members.json"
+        file: "public/dev/data/members.json"
         format: "json"
         fields:
           - label: "Membri"
