@@ -1,464 +1,113 @@
-> **Nuovo flusso:** il sito si pubblica da `main` con GitHub Actions. Le sezioni su `gh-pages` e `npm run deploy` sono superate: vedi `GUIDA-LOCALE.md`.
-
 # FSC Site 2.0
 
-Sito ufficiale FSC Racing Team sviluppato con **React + TypeScript + Vite**.
+Sito ufficiale FSC Racing Team: [www.fscracing.it](https://www.fscracing.it).
+React, TypeScript, Vite, Tailwind CSS, Three.js, GSAP, Decap CMS e GitHub Pages.
 
-Il progetto contiene il frontend pubblico, le pagine dei reparti, l'area admin e l'integrazione con Decap CMS per la gestione dei contenuti del team.
+## Come funziona la pubblicazione
 
----
+- `main` è l'unica fonte di codice, dati dei membri e foto.
+- Ogni push su `main`, compresi quelli del CMS, avvia `.github/workflows/pages.yml`: controllo di `members.json`, build e pubblicazione. Servono alcuni minuti.
+- `gh-pages` non viene più usato: conserva il sito precedente al passaggio (dicembre 2026), con dati vecchi.
 
-## Stato attuale del progetto
+> **Tutto ciò che arriva su `main` va online.**
 
-La repo è organizzata così:
+## Modificare membri e foto (CMS)
 
-- `main` contiene il codice sorgente del sito.
-- `gh-pages` contiene il sito compilato e pubblicato.
-- Il dominio di produzione è `https://www.fscracing.it`.
-- Il deploy viene fatto manualmente tramite `npm run deploy`.
-- Decap CMS è configurato per lavorare sulla repo `FSC-Racing-Team/FSCSite-2.0` e sul branch `gh-pages`.
+1. Apri [www.fscracing.it/admin/](https://www.fscracing.it/admin/) ed entra con un account GitHub che può scrivere sul repository.
+2. Vai su **Team (DEV) → Persone**, fai le modifiche e premi **Publish → Publish now**.
+3. Attendi il segno verde nella scheda **Actions** di GitHub, poi ricarica il sito con Ctrl+F5.
 
-> Importante: lavorare su `main` o su un branch di sviluppo non modifica direttamente il sito online.  
-> Il sito online viene aggiornato solo quando viene eseguito il deploy verso `gh-pages`.
+Reparto e sottoreparto devono corrispondere:
 
----
+| Reparto | Sottoreparti |
+| --- | --- |
+| Management | Management, Marketing e Comunicazione, Professori |
+| Elettrica | Powertrain, Safety and Wiring, Control System |
+| Meccanica | Vehicle Dynamics, Mechanical Design, Aerodinamica |
 
-## Stack
+- Per nascondere una persona, disattiva **Visibile**.
+- In ogni reparto compaiono prima i capi reparto, poi gli altri in base a **Ordine** e nome.
+- Gli sponsor non sono ancora nel CMS: si trovano in `src/components/PartnersPage.tsx`.
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Three.js / React Three Fiber
-- GSAP / animazioni custom
-- Decap CMS
-- GitHub Pages
+## Lavorare in locale
 
----
-
-## Struttura principale
-
-```text
-FSCSite-2.0/
-├─ public/
-│  ├─ admin/
-│  │  ├─ index.html
-│  │  └─ config.yml
-│  ├─ dev/
-│  │  └─ data/
-│  │     └─ members.json
-│  ├─ images/
-│  ├─ fonts/
-│  └─ CNAME
-├─ src/
-│  ├─ components/
-│  ├─ data/
-│  ├─ hooks/
-│  ├─ lib/
-│  ├─ App.tsx
-│  ├─ main.tsx
-│  └─ styles.css
-├─ index.html
-├─ package.json
-├─ vite.config.ts
-└─ README.md
-```
-
----
-
-## Prerequisiti
-
-Per lavorare in locale servono:
-
-- Node.js 20+
-- npm 10+
-
-Verifica versioni:
-
-```bash
-node -v
-npm -v
-```
-
----
-
-## Installazione locale
-
-Clona la repo:
+Servono Node.js 22 (minimo 20.19) e npm 10 o successivo.
 
 ```bash
 git clone https://github.com/FSC-Racing-Team/FSCSite-2.0.git
 cd FSCSite-2.0
-```
-
-Installa le dipendenze:
-
-```bash
 npm ci
-```
-
-Avvia il sito in sviluppo:
-
-```bash
 npm run dev
 ```
 
-Poi apri:
+Il sito è su http://localhost:5173.
 
-```text
-http://localhost:5173
-```
+### CMS in locale
 
----
+In un secondo terminale esegui `npm run decap:proxy`, poi apri http://localhost:5173/admin/index.html e premi **Login**. Le modifiche restano nei file del tuo PC (controlla con `git status`).
 
-## Lavorare in sicurezza
+> **Se ti chiede di accedere con GitHub, non farlo:** il proxy non è in uso e scriveresti sul `main` online.
 
-Per sviluppare una nuova versione del sito, non lavorare direttamente su `main`.
+Per annullare le prove sui membri: `git restore public/dev/data/members.json`, poi elimina le eventuali foto di prova.
 
-Crea un branch dedicato:
+### GitHub Codespaces
+
+Le dipendenze si installano da sole. Avvia con `npm run dev -- --host 0.0.0.0` e apri la porta `5173` dalla scheda **Ports**.
+**Attenzione:** se apri il CMS da un indirizzo diverso da `localhost`, come quello di Codespaces, scrive sul `main` vero.
+
+## Modificare il codice
 
 ```bash
 git checkout main
 git pull
-git checkout -b revamp-2026
+git checkout -b nome-modifica
 ```
 
-Poi lavora sempre su quel branch:
+Prima della Pull Request verso `main`:
 
 ```bash
-git status
-git add .
-git commit -m "Descrizione modifiche"
-git push -u origin revamp-2026
-```
-
-Quando il lavoro è pronto, apri una Pull Request verso `main`.
-
----
-
-# GitHub Codespaces
-
-Il progetto può essere aperto direttamente in GitHub Codespaces, senza configurare tutto il PC locale.
-
-## Avvio rapido Codespace
-
-Da GitHub:
-
-1. Apri la repo `FSC-Racing-Team/FSCSite-2.0`.
-2. Clicca su **Code**.
-3. Vai su **Codespaces**.
-4. Crea un Codespace sul branch di lavoro, ad esempio `revamp-2026`.
-5. Attendi l'apertura dell'ambiente VS Code online.
-
-Nel terminale del Codespace:
-
-```bash
-npm ci
-npm run dev -- --host 0.0.0.0
-```
-
-Apri la porta `5173` dalla tab **Ports**.
-
-Il sito sarà visibile tramite l'URL generato da Codespaces.
-
----
-
-## Configurazione consigliata Codespaces
-
-Per rendere Codespaces più semplice e automatico, aggiungere questo file:
-
-```text
-.devcontainer/devcontainer.json
-```
-
-Contenuto consigliato:
-
-```json
-{
-  "name": "FSC Site 2.0",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
-
-  "postCreateCommand": "npm ci",
-
-  "forwardPorts": [5173, 8081],
-
-  "portsAttributes": {
-    "5173": {
-      "label": "Vite dev server",
-      "onAutoForward": "openPreview"
-    },
-    "8081": {
-      "label": "Decap local proxy"
-    }
-  },
-
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "bradlc.vscode-tailwindcss"
-      ]
-    }
-  }
-}
-```
-
-Dopo averlo aggiunto:
-
-```bash
-git add .devcontainer/devcontainer.json
-git commit -m "Add Codespaces configuration"
-git push
-```
-
-I nuovi Codespace installeranno automaticamente le dipendenze e inoltreranno la porta del server Vite.
-
----
-
-## Script disponibili
-
-Gli script principali sono definiti in `package.json`.
-
-```bash
-npm run dev
-```
-
-Avvia il server di sviluppo Vite.
-
-```bash
+npm run check:members
 npm run build
 ```
 
-Esegue type-check e build di produzione.
+Il merge della Pull Request pubblica il sito. Ricorda che il CMS crea commit su `main`: fai `git pull` prima di iniziare e prima di un push.
 
-```bash
-npm run build:pages
-```
+## Comandi
 
-Esegue il build pensato per GitHub Pages.
+| Comando | Cosa fa |
+| --- | --- |
+| `npm run dev` | Avvia il sito in sviluppo |
+| `npm run decap:proxy` | Avvia il proxy del CMS locale |
+| `npm run build` | Controlla i tipi e compila |
+| `npm run build:pages` | Compila senza controllo dei tipi (usato da Actions) |
+| `npm run preview` | Mostra in locale il sito compilato |
+| `npm run lint` | Controlla il codice con ESLint |
+| `npm run check:members` | Controlla la struttura di `members.json` |
 
-```bash
-npm run preview
-```
-
-Mostra in locale il risultato del build.
-
-```bash
-npm run lint
-```
-
-Controlla il codice con ESLint.
-
-```bash
-npm run decap:proxy
-```
-
-Avvia il proxy locale Decap.
-
-```bash
-npm run deploy
-```
-
-Pubblica la cartella `dist/` sul branch `gh-pages`.
-
----
-
-## Comandi consigliati durante lo sviluppo
-
-Durante lo sviluppo normale:
-
-```bash
-npm run dev
-```
-
-Prima di aprire una Pull Request:
-
-```bash
-npm run lint
-npm run build
-```
-
-Per controllare il build finale:
-
-```bash
-npm run preview
-```
-
-In Codespaces usare preferibilmente:
-
-```bash
-npm run dev -- --host 0.0.0.0
-```
-
----
-
-## Decap CMS
-
-L'area Decap si trova in:
+## Struttura
 
 ```text
-/admin/
+.github/workflows/pages.yml    pubblicazione automatica
+public/admin/                  Decap CMS e sua configurazione
+public/dev/data/members.json   dati dei membri
+public/dev/assets/uploads/     foto caricate dal CMS
+public/images/                 altre immagini del sito
+src/components/                pagine e componenti
+src/lib/teamMembers.ts         lettura dei membri
 ```
 
-La configurazione è in:
+## Variabili d'ambiente
 
-```text
-public/admin/config.yml
-```
+Per il modulo contatti si possono impostare in un file `.env` locale `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID` e `VITE_EMAILJS_TEMPLATE_ID`. Il sito online usa i valori presenti nel codice, perché Actions non legge il tuo `.env`. Non committare file `.env`.
 
-Attualmente il backend Decap è configurato su GitHub:
+## Se qualcosa va storto
 
-```yml
-backend:
-  name: github
-  repo: FSC-Racing-Team/FSCSite-2.0
-  branch: gh-pages
-  base_url: https://fscracing-decap-proxy.fsc-generale.workers.dev
-  auth_endpoint: /auth
-```
-
-I dati dei membri vengono gestiti nel file:
-
-```text
-dev/data/members.json
-```
-
-Attenzione: il CMS lavora sul branch `gh-pages`. Prima di modificare contenuti dal CMS, verificare sempre che il flusso sia quello desiderato.
-
----
-
-## Variabili ambiente
-
-Creare un file `.env` locale solo se necessario.
-
-Esempio:
-
-```env
-VITE_ADMIN_GITHUB_ALLOWLIST=username1,username2
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-```
-
-Non committare file `.env` contenenti chiavi private o configurazioni sensibili.
-
----
-
-## Deploy
-
-Il deploy pubblico avviene su GitHub Pages tramite branch `gh-pages`.
-
-Per pubblicare:
-
-```bash
-npm run build:pages
-npm run deploy
-```
-
-oppure direttamente:
-
-```bash
-npm run deploy
-```
-
-perché `predeploy` esegue automaticamente `npm run build:pages`.
-
-> Non eseguire `npm run deploy` da branch di test se non si vuole aggiornare il sito online.
-
----
-
-## Workflow consigliato
-
-### Sviluppo nuova versione
-
-```bash
-git checkout main
-git pull
-git checkout -b revamp-2026
-npm ci
-npm run dev
-```
-
-### Test prima della PR
-
-```bash
-npm run lint
-npm run build
-npm run preview
-```
-
-### Merge
-
-Aprire Pull Request:
-
-```text
-revamp-2026 -> main
-```
-
-### Pubblicazione
-
-Dopo merge e controllo finale:
-
-```bash
-npm run deploy
-```
-
----
-
-## Troubleshooting rapido
-
-### Il sito non parte
-
-```bash
-rm -rf node_modules package-lock.json
-npm install
-npm run dev
-```
-
-### Le immagini non si vedono
-
-Controllare:
-
-- percorsi in `public/`
-- uso corretto di `import.meta.env.BASE_URL`
-- maiuscole/minuscole nei nomi file
-
-### Le modifiche ai membri non compaiono
-
-Controllare:
-
-- `public/dev/data/members.json`
-- mapping reparto/sottoreparto
-- console Network del browser
-
-### Il Codespace non apre il sito
-
-Controllare che il comando sia:
-
-```bash
-npm run dev -- --host 0.0.0.0
-```
-
-e che la porta `5173` sia inoltrata nella tab **Ports**.
-
-### Il deploy ha aggiornato il sito per errore
-
-Controllare subito il branch `gh-pages` e, se necessario, ripristinare il commit precedente da GitHub.
-
----
-
-## Note operative
-
-- Non usare `npm run deploy` durante lo sviluppo normale.
-- Usare sempre branch separati per modifiche grosse.
-- Testare sempre con `npm run build` prima della Pull Request.
-- Le modifiche strutturali al CMS vanno coordinate con la configurazione Decap e il branch `gh-pages`.
-- Il branch `gh-pages` è produzione: trattarlo come ramo sensibile.
-
----
+- **La modifica non compare:** controlla in **Actions** che l'esecuzione sia verde, poi premi Ctrl+F5.
+- **Actions è rosso:** apri l'esecuzione e guarda quale passaggio è fallito. Se è `Check members.json`, correggi i dati dal CMS.
+- **Modifica sbagliata:** correggila dal CMS, oppure annulla il commit con `git revert <codice-commit>` e fai `git push`.
+- **Solo in emergenza:** in **Settings → Pages** scegli **Deploy from a branch**, `gh-pages`, `/ (root)`. Torna il sito vecchio, e il suo CMS scrive su `gh-pages`. Per tornare al nuovo, rimetti **GitHub Actions** e lancia il workflow con **Run workflow**.
 
 ## Licenza
 
-Repository FSC Racing Team.  
+Repository FSC Racing Team.
 Uso interno/progetto team salvo diversa indicazione del maintainer.
